@@ -1,0 +1,378 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Segoe UI, sans-serif;
+    background: #070b17;
+    color: #dce6ff;
+}
+
+a {
+    color: #9cb7ff;
+    text-decoration: none;
+}
+
+.app-shell {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: #0c1330;
+    border-right: 1px solid #1a295a;
+    padding: 1.2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.logo-wrap h1 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.logo-wrap p {
+    margin: 0.2rem 0 0;
+    color: #91a4d9;
+    font-size: 0.85rem;
+}
+
+.logo-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #f2c965;
+}
+
+.menu {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.menu a,
+.link-btn {
+    border: 0;
+    background: transparent;
+    color: #c9d6ff;
+    padding: 0.55rem 0.7rem;
+    border-radius: 9px;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.menu a.active,
+.menu a:hover,
+.link-btn:hover {
+    background: #1a2858;
+}
+
+.btn-compose,
+.primary-btn {
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #3578ff, #4b8dff);
+    color: #fff;
+    padding: 0.68rem 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.main-content {
+    padding: 1rem;
+}
+
+.panel {
+    background: #0a1026;
+    border: 1px solid #182554;
+    border-radius: 12px;
+}
+
+.auth-panel,
+.compose-panel {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+
+.form-grid p {
+    display: grid;
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid #25396f;
+    background: #0e1634;
+    color: #dde7ff;
+    border-radius: 8px;
+    padding: 0.58rem;
+}
+
+.mail-layout {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 1rem;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #1b2a5d;
+    padding: 0.95rem 1rem;
+}
+
+.panel-header h2 {
+    margin: 0;
+    font-size: 1.02rem;
+}
+
+.mail-list {
+    max-height: calc(100vh - 170px);
+    overflow: auto;
+}
+
+.mail-item {
+    display: block;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #13204b;
+}
+
+.mail-item.selected {
+    background: #13275c;
+}
+
+.mail-item-unread .mail-title {
+    font-weight: 700;
+    color: #f0f4ff;
+}
+
+.mail-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.mail-unread-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4b8dff;
+    box-shadow: 0 0 8px rgba(75, 141, 255, 0.7);
+}
+
+.mail-read-pill {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.mail-read-pill.is-unread {
+    background: #3d2a1a;
+    color: #ffc48a;
+}
+
+.mail-read-pill.is-read {
+    background: #153f32;
+    color: #88efcc;
+}
+
+.live-hint {
+    font-size: 0.72rem;
+    color: #6a9cff;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.tag-muted {
+    color: #7d92c4;
+    font-weight: 400;
+    margin-left: 0.25rem;
+}
+
+.nav-badge {
+    display: inline-block;
+    min-width: 1.15rem;
+    padding: 0.1rem 0.35rem;
+    margin-left: 0.35rem;
+    border-radius: 999px;
+    background: #3578ff;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.2;
+}
+
+.recipient-field-wrap {
+    position: relative;
+    display: block;
+}
+
+.autocomplete-list {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 40;
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    max-height: 220px;
+    overflow: auto;
+    background: #0e1634;
+    border: 1px solid #25396f;
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.autocomplete-item {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    color: #dce6ff;
+    font-size: 0.9rem;
+}
+
+.autocomplete-item:hover {
+    background: #1a2858;
+}
+
+.helptext {
+    display: block;
+    margin-top: 0.35rem;
+    color: #8fa0cb;
+    font-size: 0.82rem;
+}
+
+.link-inline {
+    display: inline-block;
+    margin-top: 0.75rem;
+}
+
+.mail-title {
+    font-weight: 600;
+}
+
+.mail-subline,
+.mail-date,
+.empty-list,
+.empty-detail {
+    color: #8fa0cb;
+    font-size: 0.88rem;
+}
+
+.mail-detail-panel .mail-meta,
+.attachment-box {
+    padding: 1rem;
+}
+
+.attachment-box {
+    border-top: 1px solid #1b2a5d;
+}
+
+.tag {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    background: #1a2858;
+    color: #9db6f8;
+}
+
+.verify-result {
+    margin-top: 0.8rem;
+    margin-bottom: 0.8rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+    width: fit-content;
+}
+
+.verify-result.ok {
+    background: #153f32;
+    color: #88efcc;
+}
+
+.verify-result.bad {
+    background: #51262f;
+    color: #ffb1bd;
+}
+
+.process-box {
+    margin: 1rem;
+    padding: 0.8rem;
+    border: 1px solid #263d76;
+    border-radius: 10px;
+    background: #0d1738;
+}
+
+.process-box h3 {
+    margin-top: 0;
+    font-size: 0.95rem;
+}
+
+.process-box ol,
+.process-box p {
+    margin: 0.4rem 0;
+    color: #c9d7ff;
+}
+
+.ok-text {
+    color: #8ef5cf;
+    font-weight: 600;
+}
+
+.bad-text {
+    color: #ffb8c3;
+    font-weight: 600;
+}
+
+.key-block {
+    margin: 1rem;
+    padding: 0.8rem;
+    border: 1px solid #2a3f74;
+    border-radius: 10px;
+    background: #09112a;
+    color: #d7e3ff;
+    font-family: Consolas, monospace;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.flash-stack {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.flash {
+    padding: 0.55rem 0.75rem;
+    border-radius: 9px;
+    background: #1b2a58;
+}
+
+.flash.success {
+    background: #174138;
+}
+
+.flash.error {
+    background: #4c212d;
+}

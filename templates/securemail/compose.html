@@ -1,0 +1,55 @@
+{% extends 'securemail/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="panel compose-panel" data-suggest-url="{% url 'recipient-suggest' %}">
+    <div class="panel-header">
+        <h2>Новое зашифрованное и подписанное сообщение</h2>
+    </div>
+    <div class="process-box">
+        <h3>Этапы защиты</h3>
+        <ol>
+            <li>Автоматическая загрузка вашего активного приватного ключа.</li>
+            <li>Цифровая подпись письма (тема/текст) и документа.</li>
+            <li>Шифрование подписанного пакета для получателя.</li>
+        </ol>
+    </div>
+    <form method="post" enctype="multipart/form-data" class="form-grid">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="flash error">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <p>
+            <label for="id_recipient_identifier">{{ form.recipient_identifier.label }}</label>
+            <span class="recipient-field-wrap">
+                {{ form.recipient_identifier }}
+                <ul id="recipient-suggestions" class="autocomplete-list" hidden role="listbox"></ul>
+            </span>
+            {% if form.recipient_identifier.help_text %}
+                <span class="helptext">{{ form.recipient_identifier.help_text }}</span>
+            {% endif %}
+            {{ form.recipient_identifier.errors }}
+        </p>
+        <p>
+            <label for="id_subject">{{ form.subject.label }}</label>
+            {{ form.subject }}
+            {{ form.subject.errors }}
+        </p>
+        <p>
+            <label for="id_body">{{ form.body.label }}</label>
+            {{ form.body }}
+            {{ form.body.errors }}
+        </p>
+        <p>
+            <label for="id_file">{{ form.file.label }}</label>
+            {{ form.file }}
+            {{ form.file.errors }}
+        </p>
+        <button type="submit" class="primary-btn">Отправить защищенный файл</button>
+    </form>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'securemail/compose.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% for mail in messages_list %}
+    <a href="{% if box_type == 'sent' %}{% url 'sent-detail' mail.id %}{% else %}{% url 'inbox-detail' mail.id %}{% endif %}"
+       class="mail-item {% if selected_id == mail.id %}selected{% endif %}{% if box_type == 'inbox' and not mail.read_at %} mail-item-unread{% endif %}">
+        <div class="mail-title-row">
+            <span class="mail-title">{{ mail.subject }}</span>
+            {% if box_type == 'inbox' and not mail.read_at %}
+                <span class="mail-unread-dot" title="Не прочитано"></span>
+            {% elif box_type == 'sent' %}
+                <span class="mail-read-pill {% if mail.read_at %}is-read{% else %}is-unread{% endif %}"
+                      title="{% if mail.read_at %}Прочитано получателем{% else %}Ещё не открыто{% endif %}">
+                    {% if mail.read_at %}Прочитано{% else %}Не открыто{% endif %}
+                </span>
+            {% endif %}
+        </div>
+        <div class="mail-subline">
+            {% if box_type == 'sent' %}
+                Кому: {{ mail.recipient.username }}
+            {% else %}
+                От: {{ mail.sender.username }}
+            {% endif %}
+        </div>
+        <div class="mail-date">{{ mail.created_at|date:'d/m H:i' }}</div>
+    </a>
+{% empty %}
+    <p class="empty-list">Сообщений нет.</p>
+{% endfor %}

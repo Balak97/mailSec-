@@ -1,0 +1,87 @@
+{% extends 'securemail/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="mail-layout"
+     data-mailbox-poll="{{ box_type }}"
+     data-selected-id="{{ selected_message_id|default:'' }}"
+     data-poll-url="{% url 'mailbox-list-poll' %}"
+     id="mailbox-root">
+    <section class="panel mail-list-panel">
+        <div class="panel-header">
+            <h2>{% if box_type == 'sent' %}Отправленные{% else %}Входящие{% endif %}</h2>
+            <span class="live-hint" title="Список обновляется автоматически">● live</span>
+        </div>
+        <div class="mail-list" id="mail-list-scroll">
+            <div id="mail-list-items">
+                {% include 'securemail/_mail_list_items.html' %}
+            </div>
+        </div>
+    </section>
+
+    <section class="panel mail-detail-panel">
+        {% if selected_message %}
+            <div class="panel-header">
+                <h2>{{ selected_message.subject }}</h2>
+                <span class="tag">
+                    {% if box_type == 'sent' %}
+                        кому {{ selected_message.recipient.username }}
+                        {% if selected_message.read_at %}
+                            <span class="tag-muted">· прочитано {{ selected_message.read_at|date:'d/m H:i' }}</span>
+                        {% else %}
+                            <span class="tag-muted">· не открыто</span>
+                        {% endif %}
+                    {% else %}
+                        от {{ selected_message.sender.username }}
+                        {% if selected_message.read_at %}
+                            <span class="tag-muted">· открыто</span>
+                        {% else %}
+                            <span class="tag-muted">· не прочитано</span>
+                        {% endif %}
+                    {% endif %}
+                </span>
+            </div>
+            <div class="mail-meta">
+                <p>{{ selected_body|default:"(Без текста сообщения)" }}</p>
+            </div>
+            <div class="attachment-box">
+                <p><strong>Файл:</strong> {{ selected_message.original_filename }}.mailsec</p>
+                <p><strong>Подпись:</strong> {{ selected_message.signature_algorithm }}</p>
+                <p><strong>Шифрование:</strong> {{ selected_message.encryption_algorithm }}</p>
+                <p><strong>Отпечаток ключа подписи:</strong> {{ selected_message.signer_fingerprint }}</p>
+                <p>
+                    <strong>Источник ключа:</strong>
+                    {% if selected_message.used_uploaded_signing_key %}
+                        импортированный ключ отправителя
+                    {% else %}
+                        ключ учетной записи отправителя
+                    {% endif %}
+                </p>
+                {% if box_type == 'inbox' %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <button type="submit" name="action" value="decrypt" class="primary-btn">Расшифровать и проверить</button>
+                    </form>
+                    {% if decrypted_data %}
+                        <div class="process-box">
+                            <h3>Результат проверки</h3>
+                            <p>Общая подпись: {% if decrypted_data.signature_valid %}<span class="ok-text">валидна</span>{% else %}<span class="bad-text">невалидна</span>{% endif %}</p>
+                            <p>Целостность письма: {% if decrypted_data.mail_integrity_valid %}<span class="ok-text">OK</span>{% else %}<span class="bad-text">ошибка</span>{% endif %}</p>
+                            <p>Целостность документа: {% if decrypted_data.document_integrity_valid %}<span class="ok-text">OK</span>{% else %}<span class="bad-text">ошибка</span>{% endif %}</p>
+                            <p>Подлинность отправителя: {% if decrypted_data.authenticity_valid %}<span class="ok-text">подтверждена</span>{% else %}<span class="bad-text">не подтверждена</span>{% endif %}</p>
+                            <p>Причина: {{ decrypted_data.authenticity_reason }}</p>
+                        </div>
+                    {% endif %}
+                    <a class="link-inline" href="{% url 'download-decrypted' selected_message.id %}">Скачать расшифрованный файл</a>
+                {% endif %}
+            </div>
+        {% else %}
+            <p class="empty-detail">Выберите сообщение для просмотра.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'securemail/mailbox.js' %}"></script>
+{% endblock %}

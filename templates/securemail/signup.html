@@ -1,0 +1,13 @@
+{% extends 'securemail/base.html' %}
+
+{% block content %}
+<section class="panel auth-panel">
+    <h2>Регистрация</h2>
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="primary-btn">Создать аккаунт</button>
+    </form>
+    <p>Уже зарегистрированы? <a href="{% url 'login' %}">Войти</a></p>
+</section>
+{% endblock %}
